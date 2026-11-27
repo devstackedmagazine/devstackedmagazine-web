@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devstackedmagazine business card</title>
+<style>
+  @font-face { font-family: Onest; font-weight: 400; src: url('../../node_modules/@fontsource/onest/files/onest-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: Onest; font-weight: 600; src: url('../../node_modules/@fontsource/onest/files/onest-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: Onest; font-weight: 800; src: url('../../node_modules/@fontsource/onest/files/onest-latin-800-normal.woff2') format('woff2'); }
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #555; }
+  body { font-family: Onest, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .side {
+    position: relative; overflow: hidden;
+    width: 91mm; height: 61mm;
+    background: #101311; color: #F5F3EE;
+    break-after: page;
+  }
+  .side:last-child { break-after: auto; }
+  /* Everything is positioned from the trim edge plus the safe margin. */
+  .safe { position: absolute; inset: 8mm; }
+
+  /* Front: the mark, centred, with the wordmark beneath. */
+  .front .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 44%, #d7ff3f14, transparent 70%); }
+  .front .mark { position: absolute; left: 50%; top: 11.5mm; height: 26mm; transform: translateX(-50%); }
+  .front .wordmark { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-weight: 800; font-size: 8.6pt; letter-spacing: -0.035em; }
+
+  /* Back: the tagline, services and web address. */
+  .back .tagline { font-weight: 800; font-size: 17pt; line-height: .98; letter-spacing: -0.05em; }
+  .back .tagline span { color: #D7FF3F; }
+  .back .mark { position: absolute; top: 0; right: 0; height: 9mm; }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .back .rule { width: 7mm; height: .45mm; background: #D7FF3F; margin-bottom: 2.6mm; }
+  .back .services { font-size: 6.6pt; color: #B0B6A8; letter-spacing: .01em; margin-bottom: 1.2mm; }
+  .back .url { font-weight: 600; font-size: 8.4pt; letter-spacing: -0.01em; }
+
+  /* Preview only (?guides): red = trim, dashed = safe area. Never printed. */
+  .guides .side::before, .guides .side::after { content: ''; position: absolute; pointer-events: none; z-index: 9; }
+  .guides .side::before { inset: 3mm; outline: .2mm solid #ff3b3b; }
+  .guides .side::after { inset: 6mm; outline: .2mm dashed #ff3b3b88; }
+</style>
+<script>if (location.search.includes('guides')) document.documentElement.classList.add('guides');</script>
+</head>
+<body>
+  <section class="side front">
+    <div class="glow"></div>
+    <div class="safe">
+      <svg class="mark" viewBox="-1.65 -2.05 3.5 4.1" aria-hidden="true"><path fill="#D7FF3F" d="M-1.6 -0.3L0.18 0.73L0.18 1.38L-1.6 0.35L-1.6 -0.3Z"/><path fill="#F5F3EE" d="M-1.65 -2.05L0.25 -2.05C1.35 -2.05 1.85 -1.5 1.85 -0.55L1.85 0.08L1.22 -0.28L1.22 -0.58C1.22 -1.12 0.93 -1.43 0.24 -1.43L-1.06 -1.43L1.85 0.25L1.85 0.83L-1.65 -1.2L-1.65 -2.05Z"/><path fill="#F5F3EE" d="M-1.65 -0.92L1.85 1.1C1.85 1.76 1.17 2.05 0.28 2.05L-1.65 2.05L-1.65 0.22L-1.03 0.58L-1.03 1.43L0.25 1.43L0.82 1.1L-1.65 -0.33L-1.65 -0.92Z"/></svg>
+      <p class="wordmark">devstackedmagazine</p>
+    </div>
+  </section>
+  <section class="side back">
+    <div class="safe">
+      <p class="tagline">Build.<br>Design.<br><span>Scale.</span></p>
+      <svg class="mark" viewBox="-1.65 -2.05 3.5 4.1" aria-hidden="true"><path fill="#D7FF3F" d="M-1.6 -0.3L0.18 0.73L0.18 1.38L-1.6 0.35L-1.6 -0.3Z"/><path fill="#F5F3EE" d="M-1.65 -2.05L0.25 -2.05C1.35 -2.05 1.85 -1.5 1.85 -0.55L1.85 0.08L1.22 -0.28L1.22 -0.58C1.22 -1.12 0.93 -1.43 0.24 -1.43L-1.06 -1.43L1.85 0.25L1.85 0.83L-1.65 -1.2L-1.65 -2.05Z"/><path fill="#F5F3EE" d="M-1.65 -0.92L1.85 1.1C1.85 1.76 1.17 2.05 0.28 2.05L-1.65 2.05L-1.65 0.22L-1.03 0.58L-1.03 1.43L0.25 1.43L0.82 1.1L-1.65 -0.33L-1.65 -0.92Z"/></svg>
+      <div class="foot">
+        <div class="rule"></div>
+        <p class="services">Websites · Software · Design · AI</p>
+        <p class="url">devstackedmagazine.tech</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
