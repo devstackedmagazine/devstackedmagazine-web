@@ -114,7 +114,7 @@ input,textarea,select{transition:border-color .35s var(--ease),background-color 
 .faq-list details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .45s var(--ease),opacity .35s var(--ease),content-visibility .45s;transition-behavior:allow-discrete}
 .faq-list details[open]::details-content{block-size:auto;opacity:1}.faq-list summary span{transition:transform .45s var(--ease)}.faq-list details[open] summary span{transform:rotate(45deg)}
 .hero-copy{top:30%}.section-heading{grid-template-columns:1.25fr 1fr}.page-intro{padding-top:175px}
-/* Good ideas. Given form. — a large horizontal project reel. */
+/* Large horizontal project reel. */
 .project-reel{position:relative;background:var(--surface)}
 .project-reel-sticky{overflow:hidden;padding-top:100px;padding-bottom:55px}
 .project-reel .section-top{margin-bottom:35px}

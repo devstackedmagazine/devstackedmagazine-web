@@ -5,40 +5,40 @@ export const SITE_NAME = 'devstackedmagazine';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = 'devstackedmagazine — Build. Design. Scale. The studio’s stone and lime logo in a volcanic valley.';
+export const OG_IMAGE_ALT = 'The devstackedmagazine logo in stone with a lime inset, set in a volcanic valley beside the words Build. Design. Scale.';
 export const DEFAULT_DESCRIPTION = 'devstackedmagazine is an independent digital studio building websites, software, design, and AI systems alongside our own products and upcoming courses.';
 
 const PAGE_META = {
   '/': {
-    title: 'devstackedmagazine — Websites, software, design & AI',
+    title: 'devstackedmagazine | Websites, software, design & AI',
     description: DEFAULT_DESCRIPTION,
   },
   '/work': {
-    title: 'Client work & concepts — devstackedmagazine',
+    title: 'Client work & concepts | devstackedmagazine',
     description: 'Explore websites, software, design, and motion studies from devstackedmagazine.',
   },
   '/products': {
-    title: 'Our products — devstackedmagazine',
+    title: 'Our products | devstackedmagazine',
     description: 'Independent software, tools, and product concepts built by devstackedmagazine.',
   },
   '/services': {
-    title: 'Services — devstackedmagazine',
+    title: 'Services | devstackedmagazine',
     description: 'Websites, custom software, visual identity, motion graphics, and practical AI automation.',
   },
   '/pricing': {
-    title: 'Pricing & engagements — devstackedmagazine',
+    title: 'Pricing | devstackedmagazine',
     description: 'Clear project scopes for landing pages, business websites, custom software, AI workflows, and creative partnerships.',
   },
   '/studio': {
-    title: 'The studio — devstackedmagazine',
+    title: 'About the studio | devstackedmagazine',
     description: 'Meet devstackedmagazine: an independent digital studio combining software engineering, design, motion, and AI.',
   },
   '/contact': {
-    title: 'Start a conversation — devstackedmagazine',
+    title: 'Contact | devstackedmagazine',
     description: 'Share your project idea, timeline, and goals with devstackedmagazine to prepare a clear starting brief.',
   },
   '/404': {
-    title: 'Page not found — devstackedmagazine',
+    title: 'Page not found | devstackedmagazine',
     description: 'The requested page could not be found on devstackedmagazine.',
     robots: 'noindex, nofollow',
   },
@@ -60,7 +60,7 @@ export function getPageMeta(page, project = null) {
     const pathname = `/work/${project.slug}`;
     const url = canonicalUrl(pathname);
     return {
-      title: `${project.name} — ${SITE_NAME}`,
+      title: `${project.name} | ${SITE_NAME}`,
       description: `${project.title} ${project.description}`,
       canonical: url,
       ogType: 'article',
@@ -69,7 +69,7 @@ export function getPageMeta(page, project = null) {
       jsonLd: buildJsonLd({
         page,
         pathname,
-        title: `${project.name} — ${SITE_NAME}`,
+        title: `${project.name} | ${SITE_NAME}`,
         description: `${project.title} ${project.description}`,
         url,
         project,
@@ -141,7 +141,7 @@ function buildJsonLd({ page, title, description, url, project }) {
       crumbs.push({ '@type': 'ListItem', position: 2, name: 'Client work', item: canonicalUrl('/work') });
       crumbs.push({ '@type': 'ListItem', position: 3, name: project.name, item: url });
     } else {
-      const label = title.split(' — ')[0];
+      const label = title.split(' | ')[0];
       crumbs.push({ '@type': 'ListItem', position: 2, name: label, item: url });
     }
     graph.push({

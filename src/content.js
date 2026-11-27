@@ -8,16 +8,16 @@ export const projects = [
 ];
 
 export const serviceGroups = [
-  { id: 'build', title: 'Websites & software', short: 'Build', description: 'From a single landing page to the system your business runs on. Clear interfaces, thoughtful structure, and software built around the job it needs to do.', items: ['Landing pages', 'Business websites', 'Custom systems', 'SaaS development'], number: '01' },
-  { id: 'design', title: 'Brand & content', short: 'Design', description: 'Give your business a visual language worth remembering. Then carry it consistently across screens, social feeds, and motion.', items: ['Graphic design', 'Social media creative', 'Motion graphics', 'Visual identity'], number: '02' },
-  { id: 'ai', title: 'AI & automation', short: 'Automate', description: 'Turn a useful idea into a practical workflow. Connect the tools, define the handoffs, and keep people in control where it matters.', items: ['AI calling agents', 'AI integrations', 'Workflow automation', 'Internal tools'], number: '03' },
+  { id: 'build', title: 'Websites & software', short: 'Build', description: 'Anything from a single landing page to the internal system your business runs on. We start from what the software has to do and design around that.', items: ['Landing pages', 'Business websites', 'Custom systems', 'SaaS development'], number: '01' },
+  { id: 'design', title: 'Brand & content', short: 'Design', description: 'Logos, visual identity, and the social and motion content that uses them, so everything looks like it came from the same company.', items: ['Graphic design', 'Social media creative', 'Motion graphics', 'Visual identity'], number: '02' },
+  { id: 'ai', title: 'AI & automation', short: 'Automate', description: 'AI calling agents, integrations and automations that connect to the tools you already use. A person stays in the loop wherever a mistake would be costly.', items: ['AI calling agents', 'AI integrations', 'Workflow automation', 'Internal tools'], number: '03' },
 ];
 
 export const offers = [
-  { id: 'landing', name: 'Landing page', model: 'Project pricing', description: 'One focused page. One clear purpose.', items: ['Design & development', 'Responsive layouts', 'Inquiry or conversion flow', 'Launch handover'], note: 'Content, integrations, and delivery schedule agreed before work begins.' },
-  { id: 'website', name: 'Business website', model: 'Project pricing', description: 'A complete home for your business.', items: ['Multi-page website', 'Design direction', 'Content structure & CMS options', 'Responsive development & handover'], note: 'Page count, content responsibilities, hosting and maintenance scoped separately.' },
-  { id: 'system', name: 'Software & AI', model: 'Scoped engagement', description: 'Built around the way you work.', items: ['Discovery & workflow mapping', 'Product or system design', 'Development & integrations', 'Testing & rollout plan'], note: 'AI usage, third-party subscriptions and ongoing operation quoted separately.' },
-  { id: 'creative', name: 'Creative partnership', model: 'Project or monthly scope', description: 'A consistent creative presence.', items: ['Graphic design', 'Social media assets', 'Motion graphics', 'Agreed delivery & revision scope'], note: 'Deliverables and cadence defined together. Social management and ad spend are separate scope decisions.' },
+  { id: 'landing', name: 'Landing page', model: 'Project pricing', description: 'A single page with one job.', items: ['Design & development', 'Responsive layouts', 'Inquiry or conversion flow', 'Launch handover'], note: 'Content, integrations, and delivery schedule agreed before work begins.' },
+  { id: 'website', name: 'Business website', model: 'Project pricing', description: 'A full multi-page site for your business.', items: ['Multi-page website', 'Design direction', 'Content structure & CMS options', 'Responsive development & handover'], note: 'Page count, content responsibilities, hosting and maintenance scoped separately.' },
+  { id: 'system', name: 'Software & AI', model: 'Scoped engagement', description: 'Custom software and AI built around your workflow.', items: ['Discovery & workflow mapping', 'Product or system design', 'Development & integrations', 'Testing & rollout plan'], note: 'AI usage, third-party subscriptions and ongoing operation quoted separately.' },
+  { id: 'creative', name: 'Creative partnership', model: 'Project or monthly scope', description: 'Ongoing design and motion for your brand.', items: ['Graphic design', 'Social media assets', 'Motion graphics', 'Agreed delivery & revision scope'], note: 'Deliverables and cadence defined together. Social management and ad spend are separate scope decisions.' },
 ];
 
 export function resolveRoute(pathname) {
@@ -36,5 +36,5 @@ export function buildBrief(values) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) throw new Error('Enter a valid email address.');
   if (details.length < 20 || details.length > 5000) throw new Error('Describe your project in 20–5,000 characters.');
   const services = [...new Set((values.services || []).filter(service => serviceGroups.some(group => group.title === service)))];
-  return `Project brief — devstackedmagazine\n\nName: ${name}\nEmail: ${email}\nCompany: ${String(values.company || '').trim().slice(0,160) || 'Not specified'}\nServices: ${services.join(', ') || 'Let’s discuss'}\nTiming: ${String(values.timing || '').slice(0,120) || 'Flexible'}\n\nProject\n${details}\n`;
+  return `devstackedmagazine project brief\n\nName: ${name}\nEmail: ${email}\nCompany: ${String(values.company || '').trim().slice(0,160) || 'Not specified'}\nServices: ${services.join(', ') || 'Let’s discuss'}\nTiming: ${String(values.timing || '').slice(0,120) || 'Flexible'}\n\nProject\n${details}\n`;
 }

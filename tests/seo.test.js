@@ -77,3 +77,10 @@ test('no page references the retired PNG artwork', () => {
     assert.doesNotMatch(text, /assets\/[\w-]+\.png/, `${source} still points at a PNG asset`);
   }
 });
+
+test('visible copy and metadata contain no em dashes', () => {
+  const pages = [...routes.map(page => renderPage(page)), ...projects.map(project => renderPage('/project', project)), renderPage('/404')];
+  const meta = [...routes, '/404'].map(page => getPageMeta(page)).concat(projects.map(project => getPageMeta('/project', project)));
+  const text = [renderHeader('/'), renderFooter(), ...pages, JSON.stringify(meta), fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')].join('\n');
+  assert.doesNotMatch(text, /—/);
+});
