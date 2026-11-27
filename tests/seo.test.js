@@ -12,12 +12,13 @@ test('all indexable pages produce canonical URLs, descriptions, and structured d
     assert.ok(meta.description.length > 30);
     assert.equal(meta.robots, 'index, follow');
     assert.ok(meta.canonical.startsWith(SITE_URL));
+    assert.ok(meta.canonical.endsWith('/'), `${page} canonical must match the served trailing-slash URL`);
     assert.ok(meta.jsonLd && Array.isArray(meta.jsonLd['@graph']));
   }
 
   for (const project of projects) {
     const meta = getPageMeta('/project', project);
-    assert.equal(meta.canonical, `${SITE_URL}/work/${project.slug}`);
+    assert.equal(meta.canonical, `${SITE_URL}/work/${project.slug}/`);
     assert.equal(meta.ogType, 'article');
     assert.ok(meta.jsonLd['@graph'].some(item => item['@type'] === 'BreadcrumbList'));
   }
@@ -32,7 +33,8 @@ test('sitemap and robots.txt reference devstackedmagazine.tech and all routes', 
   const sitemap = generateSitemap('2026-11-27');
   assert.match(sitemap, /<loc>https:\/\/devstackedmagazine\.tech\/<\/loc>/);
   for (const pathname of allIndexablePaths()) {
-    const expected = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
+    // GitHub Pages serves /work/index.html at /work/ and 301s /work there.
+    const expected = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}/`;
     assert.ok(sitemap.includes(`<loc>${expected}</loc>`), `missing ${expected} in sitemap`);
   }
 

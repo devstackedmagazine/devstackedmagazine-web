@@ -44,9 +44,11 @@ const PAGE_META = {
   },
 };
 
+// Each route is prerendered as <path>/index.html, which GitHub Pages serves at
+// <path>/ (and 301-redirects <path> to). Canonicals must name the served URL.
 export function canonicalUrl(pathname) {
-  const clean = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
-  return `${SITE_URL}${clean || '/'}`;
+  const clean = pathname.replace(/\/+$/, '');
+  return `${SITE_URL}${clean}/`;
 }
 
 export function allIndexablePaths() {
