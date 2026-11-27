@@ -29,10 +29,29 @@ export function shapeToPath(shape) {
   return `${parts.join('')}Z`;
 }
 
+// In 3D the lime inset is recessed and starts 0.05 units inside the outer edge,
+// which the camera angle hides. Drawn flat, that leaves a dark notch on the left
+// and a hairline where its top edge nearly touches the stripe above. So the flat
+// inset runs flush to the outer edge and its top tucks under the stripe, where
+// the stone slabs (painted on top) cover the overlap.
+export const INSET_TUCK = 0.08;
+
+export function flatInset(core, outerX) {
+  const [topLeft, topRight, bottomRight, bottomLeft] = core.getPoints().slice(0, 4);
+  const at = (a, b, x) => a.y + ((b.y - a.y) / (b.x - a.x)) * (x - a.x);
+  return [
+    [outerX, at(topLeft, topRight, outerX) + INSET_TUCK],
+    [topRight.x, topRight.y + INSET_TUCK],
+    [bottomRight.x, bottomRight.y],
+    [outerX, at(bottomLeft, bottomRight, outerX)],
+  ];
+}
+
 // The lime inset sits behind the two stone slabs and shows through the gap.
 export function markPaths(slab = COLORS.paper, inset = COLORS.lime) {
   const { crown, lower, inset: core } = createLogoShapes();
-  return `<path fill="${inset}" d="${shapeToPath(core)}"/><path fill="${slab}" d="${shapeToPath(crown)}"/><path fill="${slab}" d="${shapeToPath(lower)}"/>`;
+  const lime = flatInset(core, MARK_BOUNDS.x).map(([px, py], i) => `${i ? 'L' : 'M'}${n(px)} ${n(-py)}`).join('');
+  return `<path fill="${inset}" d="${lime}Z"/><path fill="${slab}" d="${shapeToPath(crown)}"/><path fill="${slab}" d="${shapeToPath(lower)}"/>`;
 }
 
 export function markSvg({ slab, inset } = {}) {

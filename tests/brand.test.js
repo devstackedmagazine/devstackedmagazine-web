@@ -32,3 +32,15 @@ test('every icon the page links to exists', () => {
   const manifest = JSON.parse(read('public/site.webmanifest'));
   for (const icon of manifest.icons) assert.ok(fs.existsSync(new URL(`../public${icon.src}`, import.meta.url)), `${icon.src} is missing`);
 });
+
+test('flat lime inset is flush with the outer edge and tucks under the stripe', async () => {
+  const { flatInset, MARK_BOUNDS, INSET_TUCK } = await import('../scripts/brand-assets.mjs');
+  const { inset, lower } = createLogoShapes();
+  const [topLeft, , , bottomLeft] = flatInset(inset, MARK_BOUNDS.x);
+  assert.equal(topLeft[0], MARK_BOUNDS.x, 'no dark notch on the left edge');
+  assert.equal(bottomLeft[0], MARK_BOUNDS.x);
+  // The stripe's lower edge starts at (-1.65, 0.33); the lime must overlap it, not stop short.
+  const stripeBottom = lower.getPoints().find(p => p.x === MARK_BOUNDS.x && p.y > 0.3 && p.y < 0.4);
+  assert.ok(topLeft[1] > stripeBottom.y, 'lime top edge overlaps the stripe, leaving no seam');
+  assert.ok(INSET_TUCK > 0);
+});
