@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { iconSvg, markSvg, shapeToPath } from '../scripts/brand-assets.mjs';
 import { createLogoShapes } from '../src/logo-scene.js';
 
-const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+// Git may check text files out with CRLF on Windows; compare content, not line endings.
+const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 test('favicon and flat mark are generated from the 3D logo contours', () => {
   // If this fails, the logo contours changed: run `node scripts/brand-assets.mjs`.
