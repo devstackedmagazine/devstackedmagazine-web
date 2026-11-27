@@ -88,7 +88,7 @@ export function createScene(mount, journey, reducedMotion = false) {
     if (disposed) return;
     console.warn('WebGL landscape unavailable; reference artwork remains visible.', error.message);
     model?.dispose(); model = null;
-    landscape.style.backgroundImage = "url('/assets/stone-monument.png')";
+    landscape.style.backgroundImage = "url('/assets/stone-monument.webp')";
     mount.style.opacity = '1';
     journey.classList.remove('logo-scene-active'); journey.classList.add('scene-fallback');
     setPaused(true); toggle.disabled = true;
@@ -98,7 +98,7 @@ export function createScene(mount, journey, reducedMotion = false) {
     if (disposed) { scene.dispose(); return; }
     model = scene;
     journey.classList.add('logo-scene-active');
-    landscape.style.backgroundImage = "url('/assets/volcanic-valley.png')";
+    landscape.style.backgroundImage = "url('/assets/volcanic-valley.webp')";
     progress = target; draw(); model.settled();
   }).catch(showStaticScene);
 

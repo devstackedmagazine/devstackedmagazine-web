@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { routes, projects } from '../src/content.js';
-import { SITE_URL, allIndexablePaths, getPageMeta, generateSitemap, generateRobotsTxt } from '../src/seo.js';
+import { SITE_URL, OG_IMAGE, allIndexablePaths, getPageMeta, generateSitemap, generateRobotsTxt } from '../src/seo.js';
 import { renderHeader, renderFooter, renderPage } from '../src/templates.js';
 
 test('all indexable pages produce canonical URLs, descriptions, and structured data', () => {
@@ -46,4 +47,31 @@ test('templates render semantic HTML for Node prerendering', () => {
   assert.match(renderPage('/'), /<h1>/);
   assert.match(renderPage('/studio'), /<h1>/);
   assert.match(renderPage('/project', projects[0]), /Form & Field/);
+});
+
+test('social preview image is served from public/ at 1200x630 and stays small', () => {
+  assert.equal(OG_IMAGE, `${SITE_URL}/og-image.jpg`);
+  const file = new URL('../public/og-image.jpg', import.meta.url);
+  const bytes = fs.readFileSync(file);
+  assert.ok(bytes.length < 300 * 1024, 'social card should stay under 300 KB');
+  // Read the JPEG frame header (SOF0/SOF2) for its pixel dimensions.
+  let offset = 2;
+  while (offset < bytes.length) {
+    const marker = bytes[offset + 1];
+    const length = bytes.readUInt16BE(offset + 2);
+    if (marker === 0xc0 || marker === 0xc2) {
+      assert.equal(bytes.readUInt16BE(offset + 5), 630, "height");
+      assert.equal(bytes.readUInt16BE(offset + 7), 1200, "width");
+      return;
+    }
+    offset += 2 + length;
+  }
+  assert.fail('no JPEG frame header found');
+});
+
+test('no page references the retired PNG artwork', () => {
+  for (const source of ['../src/style.css', '../src/scene.js', '../src/logo-scene.js', '../src/templates.js', '../index.html']) {
+    const text = fs.readFileSync(new URL(source, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /assets\/[\w-]+\.png/, `${source} still points at a PNG asset`);
+  }
 });

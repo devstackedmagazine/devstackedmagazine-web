@@ -2,7 +2,10 @@ import { routes, projects } from './content.js';
 
 export const SITE_URL = 'https://devstackedmagazine.tech';
 export const SITE_NAME = 'devstackedmagazine';
-export const OG_IMAGE = `${SITE_URL}/assets/stone-monument.png`;
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_ALT = 'devstackedmagazine — Build. Design. Scale. The studio’s stone and lime logo in a volcanic valley.';
 export const DEFAULT_DESCRIPTION = 'devstackedmagazine is an independent digital studio building websites, software, design, and AI systems alongside our own products and upcoming courses.';
 
 const PAGE_META = {

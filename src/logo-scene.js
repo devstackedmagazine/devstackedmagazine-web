@@ -41,7 +41,7 @@ export function createLogoShapes() {
 }
 
 export async function createLogoScene(mount, onUnavailable) {
-  const texture = await new THREE.TextureLoader().loadAsync('/assets/basalt-texture.png');
+  const texture = await new THREE.TextureLoader().loadAsync('/assets/basalt-texture.webp');
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.repeat.set(1.6, 1.6);
