@@ -33,14 +33,17 @@ test('every icon the page links to exists', () => {
   for (const icon of manifest.icons) assert.ok(fs.existsSync(new URL(`../public${icon.src}`, import.meta.url)), `${icon.src} is missing`);
 });
 
-test('flat lime inset is flush with the outer edge and tucks under the stripe', async () => {
-  const { flatInset, MARK_BOUNDS, INSET_TUCK } = await import('../scripts/brand-assets.mjs');
-  const { inset, lower } = createLogoShapes();
-  const [topLeft, , , bottomLeft] = flatInset(inset, MARK_BOUNDS.x);
-  assert.equal(topLeft[0], MARK_BOUNDS.x, 'no dark notch on the left edge');
-  assert.equal(bottomLeft[0], MARK_BOUNDS.x);
-  // The stripe's lower edge starts at (-1.65, 0.33); the lime must overlap it, not stop short.
-  const stripeBottom = lower.getPoints().find(p => p.x === MARK_BOUNDS.x && p.y > 0.3 && p.y < 0.4);
-  assert.ok(topLeft[1] > stripeBottom.y, 'lime top edge overlaps the stripe, leaving no seam');
-  assert.ok(INSET_TUCK > 0);
+test('flat mark draws the white D as one path, so the 3D split never shows as a seam', async () => {
+  const { markPaths, COLORS } = await import('../scripts/brand-assets.mjs');
+  const paths = [...markPaths().matchAll(/<path fill="([^"]+)" d="([^"]+)"/g)];
+  assert.deepEqual(paths.map(([, fill]) => fill), [COLORS.paper, COLORS.lime]);
+  assert.equal(paths[0][2].match(/M/g).length, 2, 'both halves of the D are subpaths of one path');
+});
+
+test('crown and lower meet exactly along the stripe, with no gap or overlap', () => {
+  const { crown, lower } = createLogoShapes();
+  const key = p => `${p.x.toFixed(6)},${p.y.toFixed(6)}`;
+  const crownPoints = new Set(crown.getPoints(1).map(key));
+  const shared = lower.getPoints(1).filter(p => crownPoints.has(key(p)));
+  assert.equal(shared.length, 1, 'the seam ends on the right edge, shared by both halves');
 });

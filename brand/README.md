@@ -1,11 +1,11 @@
 # Brand files
 
-Everything here is generated from the logo contours in `src/logo-scene.js`, the same shapes the 3D logo on the site is extruded from.
+Everything here is generated from the logo contours in `src/logo-scene.js`, the same shapes the 3D logo on the site is extruded from. The contours were measured from the brand artwork and match it to within a pixel.
 
 | File | Use |
 | --- | --- |
-| `logo-mark.svg` / `logo-mark.png` | The mark on dark backgrounds (stone slabs, lime inset). |
-| `logo-mark-dark.svg` | The mark on light backgrounds (night slabs, lime inset). |
+| `logo-mark.svg` / `logo-mark.png` | The mark on dark backgrounds (warm white D, lime bar). |
+| `logo-mark-dark.svg` | The mark on light backgrounds (night D, lime bar). |
 | `app-icon.svg` / `app-icon-1024.png` | Square icon for app stores, social avatars and profile pictures. |
 | `business-card/devstackedmagazine-business-card.pdf` | Print-ready agency card. Page 1 front, page 2 back. |
 | `business-card/preview*.png` | Previews of the card at trim size. |

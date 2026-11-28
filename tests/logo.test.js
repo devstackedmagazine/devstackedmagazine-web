@@ -13,14 +13,15 @@ function contains(shape, x, y) {
   return inside;
 }
 
-test('logo preserves upper opening, diagonal cut, lower opening and lime inset', () => {
+test('logo preserves upper opening, diagonal gaps, lower opening and lime bar', () => {
   const { crown, lower, inset } = createLogoShapes();
+  // Upper counter, the gap between stripe and lime bar, and the lower counter stay open.
   for (const shape of [crown, lower, inset]) {
-    for (const [x, y] of [[0, 1.15], [0, .2], [.4, -1.1]]) assert.equal(contains(shape, x, y), false);
+    for (const [x, y] of [[.027, .932], [-1.464, .764], [.214, -1.267]]) assert.equal(contains(shape, x, y), false);
   }
-  assert.equal(contains(crown, 0, 1.7), true);
-  assert.equal(contains(lower, -1, -1.7), true);
-  assert.equal(contains(inset, 0, -1), true);
+  assert.equal(contains(crown, -.532, 1.77), true, 'top bar');
+  assert.equal(contains(lower, -.718, -1.77), true, 'bottom bar');
+  assert.equal(contains(inset, -.905, -.075), true, 'lime bar');
 });
 
 test('logo contours extrude into finite geometry with actual thickness', () => {

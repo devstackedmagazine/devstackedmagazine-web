@@ -9,8 +9,8 @@ import { createLogoShapes } from '../src/logo-scene.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const COLORS = { night: '#101311', paper: '#F5F3EE', stone: '#D9D6C7', lime: '#D7FF3F' };
 
-// Contour bounds in logo units (x: -1.65..1.85, y: -2.05..2.05).
-export const MARK_BOUNDS = { x: -1.65, y: -2.05, width: 3.5, height: 4.1 };
+// Contour bounds in logo units: the artwork is 191 x 220 px, mapped to 4.1 units tall.
+export const MARK_BOUNDS = { x: -1.65, y: -2.05, width: Number((191 * 4.1 / 220).toFixed(4)), height: 4.1 };
 
 const n = value => Number(value.toFixed(4));
 
@@ -29,34 +29,16 @@ export function shapeToPath(shape) {
   return `${parts.join('')}Z`;
 }
 
-// In 3D the lime inset is recessed and starts 0.05 units inside the outer edge,
-// which the camera angle hides. Drawn flat, that leaves a dark notch on the left
-// and a hairline where its top edge nearly touches the stripe above. So the flat
-// inset runs flush to the outer edge and its top tucks under the stripe, where
-// the stone slabs (painted on top) cover the overlap.
-export const INSET_TUCK = 0.08;
-
-export function flatInset(core, outerX) {
-  const [topLeft, topRight, bottomRight, bottomLeft] = core.getPoints().slice(0, 4);
-  const at = (a, b, x) => a.y + ((b.y - a.y) / (b.x - a.x)) * (x - a.x);
-  return [
-    [outerX, at(topLeft, topRight, outerX) + INSET_TUCK],
-    [topRight.x, topRight.y + INSET_TUCK],
-    [bottomRight.x, bottomRight.y],
-    [outerX, at(bottomLeft, bottomRight, outerX)],
-  ];
-}
-
-// The lime inset sits behind the two stone slabs and shows through the gap.
+// The white D is split in two for the 3D animation. Flat, both halves go in one
+// path so they render as a single shape, with no hairline along the seam.
 export function markPaths(slab = COLORS.paper, inset = COLORS.lime) {
-  const { crown, lower, inset: core } = createLogoShapes();
-  const lime = flatInset(core, MARK_BOUNDS.x).map(([px, py], i) => `${i ? 'L' : 'M'}${n(px)} ${n(-py)}`).join('');
-  return `<path fill="${inset}" d="${lime}Z"/><path fill="${slab}" d="${shapeToPath(crown)}"/><path fill="${slab}" d="${shapeToPath(lower)}"/>`;
+  const { crown, lower, inset: lime } = createLogoShapes();
+  return `<path fill="${slab}" d="${shapeToPath(crown)}${shapeToPath(lower)}"/><path fill="${inset}" d="${shapeToPath(lime)}"/>`;
 }
 
 export function markSvg({ slab, inset } = {}) {
   const { x, y, width, height } = MARK_BOUNDS;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" width="350" height="410">${markPaths(slab, inset)}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" width="${Math.round(410 * width / height)}" height="410">${markPaths(slab, inset)}</svg>\n`;
 }
 
 // Square icon: the mark centred on a night tile. `radius` 0 gives a full-bleed tile

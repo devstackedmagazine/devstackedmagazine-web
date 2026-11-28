@@ -1,42 +1,72 @@
 import * as THREE from 'three';
 import { logoPose, renderPixelRatio } from './logo-motion.js';
 
-// Traced from the supplied reference: split crown, diagonal stroke and inset.
-// Replace these contours with final vector artwork when supplied.
+// Measured from the brand artwork (220 px tall, 191 px wide). The mark sits on a
+// 30° grid: every stroke is 33 px thick and every gap 14 px (28 px measured
+// horizontally across a diagonal). The white D is one piece in the artwork; it is
+// split along the stripe's lower edge so the 3D scene can pull it apart, and the
+// two halves meet exactly at rest.
+const PX = 4.1 / 220;
+const K = Math.sqrt(3);
+const ARC = .5523; // cubic Bézier control distance for a quarter circle
+
 export function createLogoShapes() {
-  const crown = new THREE.Shape();
-  crown.moveTo(-1.65, 2.05);
-  crown.lineTo(.25, 2.05);
-  crown.bezierCurveTo(1.35, 2.05, 1.85, 1.5, 1.85, .55);
-  crown.lineTo(1.85, -.08);
-  crown.lineTo(1.22, .28);
-  crown.lineTo(1.22, .58);
-  crown.bezierCurveTo(1.22, 1.12, .93, 1.43, .24, 1.43);
-  crown.lineTo(-1.06, 1.43);
-  crown.lineTo(1.85, -.25);
-  crown.lineTo(1.85, -.83);
-  crown.lineTo(-1.65, 1.2);
-  crown.closePath();
+  const pt = (x, y) => [-1.65 + x * PX, 2.05 - y * PX];
+  const shape = (start, steps) => {
+    const s = new THREE.Shape();
+    s.moveTo(...pt(...start));
+    for (const step of steps) {
+      if (step.length === 2) s.lineTo(...pt(...step));
+      else s.bezierCurveTo(...pt(step[0], step[1]), ...pt(step[2], step[3]), ...pt(step[4], step[5]));
+    }
+    s.closePath();
+    return s;
+  };
 
-  const lower = new THREE.Shape();
-  lower.moveTo(-1.65, .92);
-  lower.lineTo(1.85, -1.1);
-  lower.bezierCurveTo(1.85, -1.76, 1.17, -2.05, .28, -2.05);
-  lower.lineTo(-1.65, -2.05);
-  lower.lineTo(-1.65, -.22);
-  lower.lineTo(-1.03, -.58);
-  lower.lineTo(-1.03, -1.43);
-  lower.lineTo(.25, -1.43);
-  lower.lineTo(.82, -1.1);
-  lower.lineTo(-1.65, .33);
-  lower.closePath();
+  const W = 191, H = 220, STROKE = 33, ACROSS = 68, GAP = 28;
+  // Rising 30° lines, each named by where it crosses y = STROKE (the inside of the top bar).
+  const stripeTop = 29.3, stripeBottom = stripeTop - ACROSS, bowlCut = stripeTop + GAP;
+  const limeTop = stripeBottom - GAP, limeBottom = limeTop - ACROSS, stemTop = limeBottom - GAP;
+  const rise = (line, x) => STROKE + (x - line) / K;
+  // Falling 30° lines on the lower right: the outer chamfer leaves the right edge at
+  // CHAMFER_Y, and the inner edge runs parallel to it, one stroke (ACROSS) further in.
+  const CHAMFER_Y = 169, INNER_X = W - ACROSS;
+  const fallX = (x0, y) => x0 - (y - CHAMFER_Y) * K;
+  // Where the inner edge meets the stripe's lower edge: the point of the lower counter.
+  const apexX = ((CHAMFER_Y - STROKE) * K + INNER_X + stripeBottom) / 2;
+  const apex = [apexX, rise(stripeBottom, apexX)];
+  const R = 76, r = 50; // outer and inner radius of the bowl
 
-  const inset = new THREE.Shape();
-  inset.moveTo(-1.6, .3);
-  inset.lineTo(.18, -.73);
-  inset.lineTo(.18, -1.38);
-  inset.lineTo(-1.6, -.35);
-  inset.closePath();
+  const crown = shape([0, 0], [
+    [W - R, 0],
+    [W - R + R * ARC, 0, W, R - R * ARC, W, R],
+    [W, rise(bowlCut, W)],
+    [W - STROKE, rise(bowlCut, W - STROKE)],
+    [W - STROKE, STROKE + r],
+    [W - STROKE, STROKE + r - r * ARC, W - STROKE - r + r * ARC, STROKE, W - STROKE - r, STROKE],
+    [stripeTop, STROKE],
+    [W, rise(stripeTop, W)],
+    [W, rise(stripeBottom, W)],
+    [0, rise(stripeBottom, 0)],
+  ]);
+
+  const lower = shape([0, rise(stemTop, 0)], [
+    [STROKE, rise(stemTop, STROKE)],
+    [STROKE, H - STROKE],
+    [fallX(INNER_X, H - STROKE), H - STROKE],
+    apex,
+    [W, rise(stripeBottom, W)],
+    [W, CHAMFER_Y],
+    [fallX(W, H), H],
+    [0, H],
+  ]);
+
+  const LIME_W = 96.5;
+  const inset = shape([0, rise(limeTop, 0)], [
+    [LIME_W, rise(limeTop, LIME_W)],
+    [LIME_W, rise(limeBottom, LIME_W)],
+    [0, rise(limeBottom, 0)],
+  ]);
   return { crown, lower, inset };
 }
 
