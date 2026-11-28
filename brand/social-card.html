@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>devstackedmagazine social card</title>
+<style>
+  @font-face {
+    font-family: Onest;
+    src: url("../node_modules/@fontsource/onest/files/onest-latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: Onest;
+    src: url("../node_modules/@fontsource/onest/files/onest-latin-800-normal.woff2") format("woff2");
+    font-weight: 800;
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    padding: 56px 64px;
+    background: #f5f3ee;
+    color: #101311;
+    font: 500 27px/1.25 Onest, sans-serif;
+  }
+  main {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 278px;
+    grid-template-rows: 330px 1fr;
+    border-top: 2px solid #101311;
+  }
+  section { align-self: center; }
+  h1 {
+    margin: 0 0 22px;
+    font-size: 82px;
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+  p { margin: 0; }
+  .mark {
+    display: grid;
+    place-items: center;
+    margin: 24px 0;
+    border-bottom: 6px solid #d7ff3f;
+    background: #101311;
+  }
+  .mark img { width: 125px; }
+  .wordmark {
+    grid-column: 1 / -1;
+    border-top: 1px solid #101311;
+    padding-top: 28px;
+    font-size: 116px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+</style>
+<main>
+  <section>
+    <h1>Independent<br>digital studio.</h1>
+    <p>Websites, software, design &amp; AI</p>
+  </section>
+  <div class="mark"><img src="logo-mark.svg" alt=""></div>
+  <p class="wordmark">devstackedmagazine</p>
+</main>

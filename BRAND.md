@@ -96,6 +96,8 @@ Use motion to explain hierarchy, navigation, or state changes.
 
 Lead with one idea per frame. Use a strong headline, a useful visual, and a small consistent brand signature. Keep text inside the platform's safe area and check readability at phone size.
 
+The [social card source](brand/social-card.html) exports to [og-image.jpg](public/og-image.jpg). Capture it at 1200 × 630 after Onest loads.
+
 Carousels follow a clear sequence: opening idea, supporting evidence or steps, then a useful takeaway. Product and website work should retain its own visual identity inside the surrounding brand layout.
 
 ## Production checks

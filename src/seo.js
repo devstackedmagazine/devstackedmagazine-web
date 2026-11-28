@@ -5,7 +5,7 @@ export const SITE_NAME = 'devstackedmagazine';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = 'The devstackedmagazine logo in stone with a lime inset, set in a volcanic valley beside the words Build. Design. Scale.';
+export const OG_IMAGE_ALT = 'devstackedmagazine. Independent digital studio. Websites, software, design & AI.';
 export const DEFAULT_DESCRIPTION = 'devstackedmagazine is an independent digital studio building websites, software, design, and AI systems alongside our own products and upcoming courses.';
 
 const PAGE_META = {
