@@ -14,12 +14,12 @@ const PAGE_META = {
     description: DEFAULT_DESCRIPTION,
   },
   '/work': {
-    title: 'Client work & concepts | devstackedmagazine',
-    description: 'Explore websites, software, design, and motion studies from devstackedmagazine.',
+    title: 'Work | devstackedmagazine',
+    description: 'Products built and run by devstackedmagazine, including HikeIt and DLTube, plus concept studies in web, software and motion design.',
   },
   '/products': {
     title: 'Our products | devstackedmagazine',
-    description: 'Independent software, tools, and product concepts built by devstackedmagazine.',
+    description: 'HikeIt and DLTube: software devstackedmagazine designs, builds and runs itself.',
   },
   '/services': {
     title: 'Services | devstackedmagazine',
@@ -27,7 +27,7 @@ const PAGE_META = {
   },
   '/pricing': {
     title: 'Pricing | devstackedmagazine',
-    description: 'Clear project scopes for landing pages, business websites, custom software, AI workflows, and creative partnerships.',
+    description: 'Starting prices for landing pages, business websites, custom software, AI workflows and monthly creative work, with a fixed quote in writing.',
   },
   '/studio': {
     title: 'About the studio | devstackedmagazine',
@@ -61,7 +61,7 @@ export function getPageMeta(page, project = null) {
     const url = canonicalUrl(pathname);
     return {
       title: `${project.name} | ${SITE_NAME}`,
-      description: `${project.title} ${project.description}`,
+      description: `${project.title} ${project.summary}`,
       canonical: url,
       ogType: 'article',
       ogImage: OG_IMAGE,
@@ -70,7 +70,7 @@ export function getPageMeta(page, project = null) {
         page,
         pathname,
         title: `${project.name} | ${SITE_NAME}`,
-        description: `${project.title} ${project.description}`,
+        description: `${project.title} ${project.summary}`,
         url,
         project,
       }),
@@ -140,7 +140,7 @@ function buildJsonLd({ page, title, description, url, project }) {
   if (page !== '/') {
     const crumbs = [{ '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` }];
     if (project) {
-      crumbs.push({ '@type': 'ListItem', position: 2, name: 'Client work', item: canonicalUrl('/work') });
+      crumbs.push({ '@type': 'ListItem', position: 2, name: 'Work', item: canonicalUrl('/work') });
       crumbs.push({ '@type': 'ListItem', position: 3, name: project.name, item: url });
     } else {
       const label = title.split(' | ')[0];

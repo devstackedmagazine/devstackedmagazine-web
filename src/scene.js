@@ -24,18 +24,18 @@ export function createScene(mount, journey, reducedMotion = false) {
   let frame = 0, lastTime = 0, disposed = false, visible = true, model = null, stage = -1;
 
   function draw() {
-    const opening = 1 - smooth(.06, .2, progress);
+    const opening = 1 - smooth(.025, .1, progress);
     landscape.style.transform = 'translate3d(0,' + (-progress * 12) + 'px,0) scale(' + (1.015 + progress * .04) + ')';
     landscape.style.opacity = 1 - smooth(.93, 1, progress);
     copy.style.opacity = opening;
     copy.style.transform = 'translateY(' + (-progress * 35) + 'px)';
     copy.inert = opening < .15;
     if (aside) aside.style.opacity = opening;
-    coreCopy.style.opacity = smooth(.14, .23, progress) * (1 - smooth(.33, .4, progress));
-    buildCopy.style.opacity = smooth(.4, .47, progress) * (1 - smooth(.67, .74, progress));
-    portal.style.opacity = smooth(.73, .81, progress) * (1 - smooth(.96, 1, progress));
+    coreCopy.style.opacity = smooth(.44, .51, progress) * (1 - smooth(.6, .65, progress));
+    buildCopy.style.opacity = smooth(.68, .73, progress) * (1 - smooth(.8, .84, progress));
+    portal.style.opacity = smooth(.86, .9, progress) * (1 - smooth(.96, 1, progress));
     atmosphere.style.opacity = .08 + smooth(.04, .3, progress) * (1 - smooth(.36, .7, progress)) * .05;
-    const nextStage = progress < .38 ? 0 : progress < .72 ? 1 : 2;
+    const nextStage = progress < .66 ? 0 : progress < .84 ? 1 : 2;
     if (nextStage !== stage) {
       stage = nextStage;
       indicators.forEach(item => item.classList.toggle('active', Number(item.dataset.stage) === stage));

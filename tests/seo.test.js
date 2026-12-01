@@ -48,7 +48,7 @@ test('templates render semantic HTML for Node prerendering', () => {
   assert.match(renderFooter(), /devstackedmagazine/);
   assert.match(renderPage('/'), /<h1>/);
   assert.match(renderPage('/studio'), /<h1>/);
-  assert.match(renderPage('/project', projects[0]), /Form & Field/);
+  assert.ok(renderPage('/project', projects[0]).includes(projects[0].name));
 });
 
 test('social preview image is served from public/ at 1200x630 and stays small', () => {

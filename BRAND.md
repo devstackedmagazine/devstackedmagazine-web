@@ -1,6 +1,6 @@
 # devstackedmagazine — visual brand guide
 
-Status: Working website direction, revised after visual review. Dark volcanic terrain, lime light, clean compact bold typography. User chose this type direction after rejecting Archivo Black. Native extruded logo with a core-reveal/assembly story, Lenis smoothing, page transitions and a horizontal project reel. Heading labels and dots removed.
+Status: Working website direction, revised after visual review. Dark volcanic terrain, lime light, clean compact bold typography. User chose this type direction after rejecting Archivo Black. Native extruded glass logo that a bullet shatters on scroll, Lenis smoothing, page transitions and a horizontal project reel. Heading labels and dots removed.
 
 ## Direction
 
@@ -88,7 +88,7 @@ Use motion to explain hierarchy, navigation, or state changes.
 
 - Interface transitions: usually 150–250 ms with gentle easing.
 - Prefer opacity and small position changes; keep reading content stable.
-- Marketing motion can be more expressive when it serves the story. Logo sequence: expose the lime core, assemble the stone pieces, resolve into a complete mark. Keep it reversible and render only when input changes.
+- Marketing motion can be more expressive when it serves the story. Logo sequence: a glass mark, a bullet strikes the stripe, the glass shatters and the lime core survives and moves forward. Keep it reversible and render only when input changes.
 - Respect reduced-motion preferences. Provide a static alternative to nonessential movement.
 - Avoid constant bouncing, scroll hijacking, and effects that delay access to content.
 
@@ -112,4 +112,4 @@ Carousels follow a clear sequence: opening idea, supporting evidence or steps, t
 
 ## Decisions still needed
 
-Supply final logo artwork and define small-size variants. Replace illustrative portfolio/product content, finalize pricing and contact delivery, and review scene performance on target devices. Keep visual rules here as the source of truth.
+Supply final logo artwork and define small-size variants. Add real client work as it ships (concept studies fill the portfolio until then), confirm starting prices and contact delivery, and review scene performance on target devices. Keep visual rules here as the source of truth.
