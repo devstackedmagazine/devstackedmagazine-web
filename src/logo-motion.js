@@ -1,20 +1,31 @@
+const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = (start, end, value) => {
-  const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+  const t = clamp((value - start) / (end - start));
   return t * t * (3 - 2 * t);
 };
 
-// Reveal the core, then keep separating the pieces as the story unfolds.
+// Scroll progress at which the bullet reaches the glass.
+export const IMPACT = .36;
+
+// The glass logo holds still, a bullet crosses the frame and hits it, the glass
+// bursts into shards that keep drifting apart, and the lime core survives and
+// moves forward. Every value follows scroll, so scrolling back reassembles it.
 export function logoPose(progress, paused = false) {
-  const p = paused ? 0 : Math.max(0, Math.min(1, progress));
+  const p = paused ? 0 : clamp(progress);
+  const flight = clamp((p - .03) / (IMPACT - .03));
+  const through = clamp((p - IMPACT) / .09);
+  const travel = clamp((p - IMPACT) / (.93 - IMPACT));
+  const shatter = p < IMPACT ? 0 : 1 - (1 - travel) ** 2.6;
   const resolve = smooth(.36, .92, p);
-  const reveal = smooth(.04, .3, p);
-  const open = reveal + resolve * 1.15;
   return {
-    open, resolve,
-    crown: [-.48 * open, .72 * open, -.3 * open],
-    lower: [.42 * open, -.62 * open, -.18 * open],
-    coreZ: -.26 + reveal * 1.85 + resolve * .65,
-    scale: 1 - reveal * .1 - resolve * .03,
+    broken: p >= IMPACT,
+    bullet: p < .03 || through >= 1 ? null : p < IMPACT ? flight : 1 + through,
+    shatter,
+    flash: p < IMPACT - .012 ? 0 : (1 - smooth(IMPACT, IMPACT + .08, p)) * smooth(IMPACT - .012, IMPACT, p),
+    resolve,
+    coreZ: -.26 + smooth(IMPACT, .7, p) * 1.9 + smooth(.7, .95, p) * .6,
+    coreSpin: smooth(IMPACT, .95, p),
+    scale: 1 - resolve * .05,
     opacity: 1 - smooth(.94, 1, p),
   };
 }

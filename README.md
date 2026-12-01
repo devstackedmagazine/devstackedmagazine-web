@@ -18,21 +18,22 @@ Preview: http://127.0.0.1:5173. Build: `dist/`. Hosting must rewrite non-asset d
 
 ## Current visual revision
 
-The hero renders the reference-traced logo as actual extruded Three.js geometry: a split stone crown, diagonal stroke, lower outline and lime inset. Scroll exposes the lime core, then spreads the stone pieces more than twice as far before fading out. The camera pulls back to frame the wider separation. Scrolling backward reverses the sequence. Pointer movement adds a small tilt. The landscape remains a raster plate. Final vector artwork should replace the hand-traced contours when supplied.
+The hero renders the reference-traced logo as extruded Three.js ice-clear glass (near-invisible faces, frosty cool edges with a faint iridescent sheen, the solid lime core inside). Scrolling sends a bullet across the frame into the stripe; on impact the glass is swapped for a pre-fractured copy that tiles the logo exactly (`src/glass-shatter.js`), and the shards fly apart in a single vertex-shader pass while the lime core drifts forward. Scrolling back reassembles it, pointer movement adds a small tilt, and reduced motion keeps the whole glass logo. The landscape remains a raster plate. Final vector artwork should replace the hand-traced contours when supplied.
 
 Lenis 1.3.26 smooths wheel scrolling, anchors and back-to-top actions; touch scrolling uses native inertia, following its [official integration guidance](https://github.com/darkroomengineering/lenis). Native View Transitions animate routes with a Web Animations fallback. Controls, menus, filters, FAQ expansion and brief states share easing. Manual/OS reduced motion disables smoothing and nonessential animation. WebGL/texture failures retain a static reference image.
 
-“Good ideas. Given form.” shows all four concepts in a horizontal reel. Desktop vertical scrolling moves a sticky project rail; mobile/reduced-motion views use native horizontal scrolling, with arrow and keyboard controls in both modes.
+“Selected work.” shows our products and the four concept studies in a horizontal reel. Desktop vertical scrolling moves a sticky project rail; mobile/reduced-motion views use native horizontal scrolling, with arrow and keyboard controls in both modes.
 
-All agency page surfaces are dark; light areas inside illustrative project previews belong to those example interfaces. Onest is self-hosted. The rejected Inter, IBM Plex Mono, Archivo Black and Manrope packages are removed.
+All agency page surfaces are dark; light areas inside project screenshots and concept previews belong to those interfaces. Real projects use browser-framed WebP screenshots in `public/assets/work/<slug>/`. Onest is self-hosted. The rejected Inter, IBM Plex Mono, Archivo Black and Manrope packages are removed.
 
 ## Files
 
 - `src/main.js`: page composition, History API routing, navigation, filters and inquiry flow.
-- `src/content.js`: illustrative projects, service groups, engagement offers, route resolution and brief validation.
+- `src/content.js`: projects (HikeIt and DLTube, plus concept studies), starting prices, service groups, engagement offers, route resolution and brief validation.
 - `src/scene.js`: scroll, pointer, motion preferences and static fallback controller.
 - `src/logo-scene.js`: reference contours, real extruded logo geometry, materials, lighting and camera.
-- `src/logo-motion.js`: deconstruction choreography and drawing-resolution budget.
+- `src/logo-motion.js`: bullet, impact and shatter choreography and drawing-resolution budget.
+- `src/glass-shatter.js`: seeded fracture of the logo outline, shard prisms with per-shard motion, and the glass material.
 - `src/motion.js`: Lenis lifecycle, reduced-motion preference and action easing.
 - `src/project-reel.js`: scroll-driven desktop rail and native horizontal fallback.
 - `src/style.css`: responsive layout, typography, dark surfaces, mock interfaces and reduced-motion treatment.

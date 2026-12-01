@@ -7,7 +7,7 @@ import './style.css';
 import { smoothTo, motionLimited, animateAction, setScrollLocked } from './motion.js';
 import { createProjectReel } from './project-reel.js';
 import { projects, resolveRoute, buildBrief } from './content.js';
-import { renderHeader, renderFooter, renderPage, workGrid } from './templates.js';
+import { renderHeader, renderFooter, renderPage, workGrid, STUDIO_EMAIL } from './templates.js';
 import { getPageMeta } from './seo.js';
 
 const main = document.querySelector('#main');
@@ -21,6 +21,7 @@ let briefText = '';
 let contactDraft = null;
 let disposeReel = null;
 let activeTransition = null;
+let timeFormat = null;
 
 function renderChrome(page) {
   header.innerHTML = renderHeader(page);
@@ -141,6 +142,7 @@ function setupInteractions() {
     }
   };
   footer.querySelector('.back-top').onclick = () => { smoothTo(0); main.focus({ preventScroll: true }); };
+  updateLocalTime();
 
   main.querySelectorAll('[data-filter]').forEach(filter => filter.addEventListener('click', () => {
     main.querySelectorAll('[data-filter]').forEach(item => { item.classList.toggle('active', item === filter); item.setAttribute('aria-pressed', String(item === filter)); });
@@ -148,14 +150,14 @@ function setupInteractions() {
     const grid = main.querySelector('#portfolio-grid');
     grid.innerHTML = workGrid(items);
     animateAction(grid, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }]);
-    main.querySelector('.filter-status').textContent = `${items.length} ${items.length === 1 ? 'concept' : 'concepts'} shown.`;
+    main.querySelector('.filter-status').textContent = `${items.length} ${items.length === 1 ? 'project' : 'projects'} shown.`;
   }));
 
   const form = main.querySelector('#brief-form');
   if (form) {
     briefText = '';
     if (contactDraft) {
-      for (const key of ['name', 'email', 'company', 'details', 'timing']) form.elements.namedItem(key).value = contactDraft[key] || '';
+      for (const key of ['name', 'email', 'company', 'details', 'budget', 'timing']) form.elements.namedItem(key).value = contactDraft[key] || '';
       form.querySelectorAll('[name="services"]').forEach(input => { input.checked ||= contactDraft.services.includes(input.value); });
     }
     const saveDraft = () => {
@@ -171,6 +173,7 @@ function setupInteractions() {
         briefText = buildBrief({ ...Object.fromEntries(data), services: data.getAll('services') });
         main.querySelector('#form-error').textContent = '';
         main.querySelector('#brief-preview').textContent = briefText;
+        main.querySelector('#email-brief').href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Project brief from ${data.get('name')}`)}&body=${encodeURIComponent(briefText)}`;
         form.hidden = true;
         const result = main.querySelector('#brief-result');
         result.hidden = false;
@@ -248,3 +251,12 @@ motionPreference.addEventListener('change', () => {
 window.addEventListener('studio-motion-change', () => { if (motionLimited()) activeTransition?.skipTransition(); });
 render();
 if (location.hash) requestAnimationFrame(() => scrollToHash(location.hash, true));
+
+// The studio's local time in the footer; Kosova follows Central European Time.
+function updateLocalTime() {
+  const element = footer.querySelector('[data-local-time]');
+  if (!element) return;
+  timeFormat ??= new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Belgrade', timeZoneName: 'short' });
+  element.textContent = timeFormat.format(new Date());
+}
+setInterval(updateLocalTime, 30000);
