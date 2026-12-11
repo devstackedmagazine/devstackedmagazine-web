@@ -15,6 +15,8 @@ test('brief preserves actual details and includes only allowed services', () => 
   assert.match(brief, /Services: Websites & software\n/);
   assert.doesNotMatch(brief, /Untrusted category/);
   assert.match(brief, /architecture studio/);
+  assert.match(brief, /Budget: Not sure yet\n/);
+  assert.match(buildBrief({ name: 'Alex', email: 'alex@example.com', details: 'A clear website project description.', budget: '€1,000 to €3,000' }), /Budget: €1,000 to €3,000/);
 });
 
 test('brief rejects missing, invalid and oversized fields', () => {
