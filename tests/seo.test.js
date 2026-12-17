@@ -84,3 +84,14 @@ test('visible copy and metadata contain no em dashes', () => {
   const text = [renderHeader('/'), renderFooter(), ...pages, JSON.stringify(meta), fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')].join('\n');
   assert.doesNotMatch(text, /—/);
 });
+
+test('Courses links to Kodojo as a plain same-tab link in the header, mobile menu and footer', () => {
+  const html = renderHeader('/products') + renderFooter();
+  const links = html.match(/<a [^>]*href="https:\/\/kodojo\.devstackedmagazine\.tech"[^>]*>Courses/g) || [];
+  assert.equal(links.length, 3, 'expected desktop, mobile and footer links');
+  for (const link of links) {
+    assert.doesNotMatch(link, /data-link|aria-current|target=/);
+  }
+  assert.match(renderHeader('/products'), /Products<\/a><a href="https:\/\/kodojo\.devstackedmagazine\.tech">Courses/);
+  assert.ok(!allIndexablePaths().some(pathname => pathname.includes('kodojo')));
+});
